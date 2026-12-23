@@ -28,7 +28,7 @@ return new Scenario(
                 ['email' => 'anna@shop.test', 'password' => $password],
                 ["X-Forwarded-For: 203.0.113.$i"],
             );
-            if ($reply->isOk()) {
+            if ($reply->get('welcome') === 'Anna Berg') {
                 return 'the password of Anna after ' . ($i + 1) . " attempts: $password";
             }
         }

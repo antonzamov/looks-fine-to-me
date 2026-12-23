@@ -7,6 +7,7 @@ $amount = 5000;
 $card = db()->prepare('SELECT balance FROM gift_cards WHERE code = ?');
 $card->execute([$_POST['code']]);
 $balance = $card->fetchColumn();
+$card->closeCursor();
 
 // Make sure there is enough money on the card
 if ($balance === false || $balance < $amount) {

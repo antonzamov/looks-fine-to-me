@@ -73,7 +73,8 @@ final class Lab
         $address = $this->freeAddress();
         $null = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
         $process = proc_open(
-            [PHP_BINARY, '-d', "session.save_path={$this->folder}/sessions", '-S', $address, ...$arguments],
+            // With display_errors, PHP sends a crash with the status 200.
+            [PHP_BINARY, '-d', 'display_errors=0', '-d', "session.save_path={$this->folder}/sessions", '-S', $address, ...$arguments],
             [['file', $null, 'r'], ['file', $null, 'w'], ['file', $null, 'w']],
             $pipes,
             env_vars: $env + getenv(),

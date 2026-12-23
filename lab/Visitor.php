@@ -124,6 +124,12 @@ final class Visitor
 
     private function response(\CurlHandle $request, string $body): Response
     {
-        return new Response(curl_getinfo($request, CURLINFO_RESPONSE_CODE), $body);
+        $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+        if ($status === 0 || $status === 500) {
+            // Neither an attack nor a repair may work only because a page has crashed.
+            throw new \RuntimeException("$this->page has crashed: " . curl_error($request));
+        }
+
+        return new Response($status, $body);
     }
 }
