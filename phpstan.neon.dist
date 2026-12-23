@@ -1,0 +1,12 @@
+parameters:
+    level: 8
+    paths:
+        - attack.php
+        - cases
+        - lab
+        - tests
+    excludePaths:
+        # Short pages without type declarations, half of them wrong on purpose.
+        - cases/*/before.php
+        - cases/*/after.php
+    tmpDir: .cache/phpstan

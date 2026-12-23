@@ -1,0 +1,40 @@
+{
+    "name": "antonzamov/looks-fine-to-me",
+    "description": "Twelve security holes in PHP code that passes a quick review, each with an attack, a repair and a test.",
+    "type": "project",
+    "license": "MIT",
+    "keywords": ["security", "code-review", "ai-generated-code", "owasp", "education"],
+    "authors": [
+        {
+            "name": "Anton Zamov",
+            "homepage": "https://zamsec.com/anton/"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-pdo_sqlite": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lab\\": "lab/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lab\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "attack": "@php attack.php",
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
